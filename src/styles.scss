@@ -1,0 +1,78 @@
+/* PrimeNG Theme & Icons */
+@import 'primeng/resources/themes/saga-blue/theme.css';
+@import 'primeng/resources/primeng.min.css';
+@import 'primeicons/primeicons.css';
+
+/* Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --app-bg: #fafafa;
+  --app-text: #111827;
+}
+
+html.dark {
+  color-scheme: dark;
+  --app-bg: #030712;
+  --app-text: #f3f4f6;
+
+  /* PrimeNG Dark Surface & Text Token Overrides */
+  --surface-a: #111827;
+  --surface-b: #030712;
+  --surface-c: #1f2937;
+  --surface-d: #374151;
+  --surface-e: #111827;
+  --surface-f: #111827;
+  --surface-ground: #030712;
+  --surface-section: #111827;
+  --surface-card: #111827;
+  --surface-overlay: #111827;
+  --surface-border: #374151;
+  --surface-hover: #1f2937;
+  --text-color: #f3f4f6;
+  --text-color-secondary: #9ca3af;
+  --focus-ring: 0 0 0 0.2rem rgba(249, 115, 22, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--app-text);
+  background-color: var(--app-bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark .p-inputtext {
+  background-color: var(--surface-a);
+  color: var(--text-color);
+  border-color: var(--surface-border);
+}
+
+html.dark .p-inputtext::placeholder {
+  color: var(--text-color-secondary);
+}
+
+html.dark .p-toast .p-toast-message {
+  background-color: var(--surface-card);
+  border-color: var(--surface-border);
+  color: var(--text-color);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
