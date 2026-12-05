@@ -1,0 +1,89 @@
+<div class="max-w-xl mx-auto px-4 sm:px-6 py-8">
+  <div *ngIf="order; else fallbackConfirmation" class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-6 sm:p-8 shadow-sm text-center">
+    <div class="w-16 h-16 rounded-2xl bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center mx-auto mb-4">
+      <i class="pi pi-check-circle text-3xl"></i>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white m-0 mb-1">Order Confirmed!</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400 m-0 mb-6">Thank you for your order. Our kitchen is preparing it now.</p>
+
+    <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-4 mb-5 text-left flex flex-col gap-2.5 text-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Order Number</span>
+        <span class="font-extrabold text-gray-900 dark:text-white">{{ order.id }}</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Fulfillment</span>
+        <span class="font-bold text-gray-900 dark:text-white">{{ order.deliveryMethod }}</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Status</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 text-xs font-bold">{{ order.status }}</span>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-gray-700">
+        <span class="font-bold text-gray-900 dark:text-white">Order Total</span>
+        <span class="text-base font-extrabold text-brand-600">${{ order.total.toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-4 mb-5 text-left">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 m-0 mb-2">
+        {{ order.deliveryMethod === 'Pickup' ? 'Pickup Details' : 'Delivery Details' }}
+      </h3>
+      <p class="text-sm font-bold text-gray-900 dark:text-white m-0">{{ order.customer.name }}</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 m-0 mt-0.5" *ngIf="order.deliveryMethod === 'Delivery' && order.customer.address">
+        {{ order.customer.address }}
+      </p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 m-0 mt-0.5" *ngIf="order.deliveryMethod === 'Pickup'">
+        Foodie Kitchen &bull; 420 Market Street, Downtown
+      </p>
+      <p class="text-xs text-gray-500 dark:text-gray-400 m-0 mt-0.5">{{ order.customer.phone }}</p>
+    </div>
+
+    <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-4 mb-6 text-left">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 m-0 mb-2">Items Ordered</h3>
+      <div class="flex flex-col gap-2 text-sm">
+        <div *ngFor="let item of order.items" class="flex items-center justify-between">
+          <span class="text-gray-700 dark:text-gray-300">{{ item.name }} <span class="text-gray-400">&times;{{ item.quantity }}</span></span>
+          <span class="font-bold text-gray-900 dark:text-white">${{ (item.price * item.quantity).toFixed(2) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <button
+        type="button"
+        routerLink="/menu"
+        class="flex-1 min-h-[48px] px-5 py-3 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-white font-bold text-sm cursor-pointer inline-flex items-center justify-center gap-2"
+      >
+        <i class="pi pi-refresh text-xs"></i>
+        <span>Order Again</span>
+      </button>
+      <button
+        type="button"
+        (click)="goHome()"
+        class="flex-1 min-h-[48px] px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm border-0 cursor-pointer inline-flex items-center justify-center gap-2 shadow-lg shadow-orange-600/20"
+      >
+        <i class="pi pi-home text-xs"></i>
+        <span>Go Home</span>
+      </button>
+    </div>
+  </div>
+
+  <ng-template #fallbackConfirmation>
+    <div class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-8 shadow-sm text-center">
+      <div class="w-16 h-16 rounded-2xl bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center mx-auto mb-4">
+        <i class="pi pi-check-circle text-3xl"></i>
+      </div>
+      <h1 class="text-2xl font-extrabold text-gray-900 dark:text-white m-0 mb-2">Order Confirmed!</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 m-0 mb-6">Thank you for your order.</p>
+      <button
+        type="button"
+        (click)="goHome()"
+        class="min-h-[48px] px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm border-0 cursor-pointer inline-flex items-center gap-2"
+      >
+        <i class="pi pi-home text-xs"></i>
+        <span>Go Home</span>
+      </button>
+    </div>
+  </ng-template>
+</div>
