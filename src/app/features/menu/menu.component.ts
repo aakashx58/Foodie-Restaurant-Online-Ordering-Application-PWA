@@ -2,10 +2,10 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { MenuService } from '../../core/services/menu.service';
-import { CartService } from '../../core/services/cart.service';
 import { Category } from '../../core/models/category.model';
 import { MenuItem } from '../../core/models/menu-item.model';
+import { CartService } from '../../core/services/cart.service';
+import { MenuService } from '../../core/services/menu.service';
 
 @Component({
   selector: 'app-menu',
@@ -28,13 +28,11 @@ export class MenuComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.route.queryParams
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((params) => {
-        const catId = params['category'] ? Number(params['category']) : null;
-        this.selectedCategoryId = catId;
-        this.applyFilters();
-      });
+    this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe((params) => {
+      const catId = params['category'] ? Number(params['category']) : null;
+      this.selectedCategoryId = catId;
+      this.applyFilters();
+    });
 
     this.menuService
       .getCategories()
@@ -85,9 +83,7 @@ export class MenuComponent implements OnInit, OnDestroy {
     if (this.searchQuery.trim()) {
       const q = this.searchQuery.toLowerCase();
       result = result.filter(
-        (i) =>
-          i.name.toLowerCase().includes(q) ||
-          i.description.toLowerCase().includes(q)
+        (i) => i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
       );
     }
 

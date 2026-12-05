@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { Order } from '../models/order.model';
-import { CustomerInfo } from '../models/order.model';
+import { BehaviorSubject } from 'rxjs';
 import { CartItem } from '../models/cart-item.model';
+import { CustomerInfo, Order } from '../models/order.model';
 
 @Injectable({ providedIn: 'root' })
 export class OrderService {

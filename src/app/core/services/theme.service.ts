@@ -1,5 +1,5 @@
-import { Inject, Injectable, NgZone, OnDestroy } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { Inject, Injectable, NgZone, OnDestroy } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 export type ThemeMode = 'light' | 'dark';
@@ -70,10 +70,7 @@ export class ThemeService implements OnDestroy {
 
     const metaTheme = this.document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute(
-        'content',
-        isDark ? this.DARK_META_COLOR : this.LIGHT_META_COLOR
-      );
+      metaTheme.setAttribute('content', isDark ? this.DARK_META_COLOR : this.LIGHT_META_COLOR);
     }
 
     if (persist) {

@@ -2,8 +2,8 @@ import { Component, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { CartService } from '../../core/services/cart.service';
 import { CartItem } from '../../core/models/cart-item.model';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   selector: 'app-cart',
@@ -14,15 +14,20 @@ import { CartItem } from '../../core/models/cart-item.model';
 export class CartComponent implements OnDestroy {
   items: CartItem[] = [];
   subtotal = 0;
+  deliveryFee = 0;
+  total = 0;
   private destroy$ = new Subject<void>();
 
-  constructor(private cartService: CartService, private router: Router) {
-    this.cartService.cartItems$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((items: CartItem[]) => {
-        this.items = items;
-        this.subtotal = this.cartService.getSubtotal();
-      });
+  constructor(
+    private cartService: CartService,
+    private router: Router
+  ) {
+    this.cartService.cartItems$.pipe(takeUntil(this.destroy$)).subscribe((items: CartItem[]) => {
+      this.items = items;
+      this.subtotal = this.cartService.getSubtotal();
+      this.deliveryFee = this.subtotal >= 25 ? 0 : 3.99;
+      this.total = this.subtotal + this.deliveryFee;
+    });
   }
 
   ngOnDestroy(): void {

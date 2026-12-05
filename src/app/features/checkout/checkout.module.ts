@@ -1,14 +1,14 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Routes } from '@angular/router';
+import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CheckoutComponent } from './checkout.component';
-import { SharedModule } from '../../shared/shared.module';
+import { RouterModule, Routes } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { InputNumberModule } from 'primeng/inputnumber';
 import { ToastModule } from 'primeng/toast';
+import { SharedModule } from '../../shared/shared.module';
+import { CheckoutComponent } from './checkout.component';
 
 const routes: Routes = [{ path: '', component: CheckoutComponent }];
 

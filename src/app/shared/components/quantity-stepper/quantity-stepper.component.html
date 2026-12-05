@@ -1,8 +1,10 @@
 <div
   class="inline-flex items-center gap-1 rounded-xl p-1 border"
-  [ngClass]="size === 'lg'
-    ? 'bg-gray-50 dark:bg-neutral-800 border-gray-200 dark:border-neutral-700 gap-2'
-    : 'bg-brand-50 dark:bg-neutral-800 border-transparent dark:border-neutral-700'"
+  [ngClass]="
+    size === 'lg'
+      ? 'bg-gray-50 dark:bg-neutral-800 border-gray-200 dark:border-neutral-700 gap-2'
+      : 'bg-brand-50 dark:bg-neutral-800 border-transparent dark:border-neutral-700'
+  "
 >
   <button
     type="button"
@@ -15,7 +17,9 @@
     &minus;
   </button>
   <span
-    [ngClass]="size === 'lg' ? 'min-w-[32px] text-base font-extrabold' : 'min-w-[26px] text-sm font-bold'"
+    [ngClass]="
+      size === 'lg' ? 'min-w-[32px] text-base font-extrabold' : 'min-w-[26px] text-sm font-bold'
+    "
     class="text-center text-gray-900 dark:text-white"
   >
     {{ quantity }}

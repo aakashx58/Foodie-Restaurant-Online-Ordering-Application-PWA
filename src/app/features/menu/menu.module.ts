@@ -1,13 +1,13 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Routes } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { MenuComponent } from './menu.component';
-import { ItemDetailsComponent } from './item-details/item-details.component';
-import { SharedModule } from '../../shared/shared.module';
 import { HttpClientModule } from '@angular/common/http';
-import { InputTextModule } from 'primeng/inputtext';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterModule, Routes } from '@angular/router';
 import { DropdownModule } from 'primeng/dropdown';
+import { InputTextModule } from 'primeng/inputtext';
+import { SharedModule } from '../../shared/shared.module';
+import { ItemDetailsComponent } from './item-details/item-details.component';
+import { MenuComponent } from './menu.component';
 
 const routes: Routes = [
   { path: '', component: MenuComponent },

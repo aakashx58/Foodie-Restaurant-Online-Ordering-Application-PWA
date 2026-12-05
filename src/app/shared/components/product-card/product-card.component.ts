@@ -1,7 +1,6 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from '../../../core/models/menu-item.model';
-import { CartItem } from '../../../core/models/cart-item.model';
 import { CartService } from '../../../core/services/cart.service';
 
 @Component({
@@ -15,7 +14,10 @@ export class ProductCardComponent {
   @Input() showAddToCart = true;
   @Output() addToCartEvent = new EventEmitter<MenuItem>();
 
-  constructor(public cartService: CartService, private router: Router) {}
+  constructor(
+    public cartService: CartService,
+    private router: Router
+  ) {}
 
   getQuantity(): number {
     return this.cartService.getQuantity(this.item.id);

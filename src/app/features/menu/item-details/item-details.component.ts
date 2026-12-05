@@ -2,9 +2,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { MenuService } from '../../../core/services/menu.service';
-import { CartService } from '../../../core/services/cart.service';
 import { MenuItem } from '../../../core/models/menu-item.model';
+import { CartService } from '../../../core/services/cart.service';
+import { MenuService } from '../../../core/services/menu.service';
 
 @Component({
   selector: 'app-item-details',

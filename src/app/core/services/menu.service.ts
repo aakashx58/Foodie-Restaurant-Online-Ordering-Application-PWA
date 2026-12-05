@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { Category } from '../models/category.model';
@@ -17,18 +17,14 @@ export class MenuService {
 
   getCategories(): Observable<Category[]> {
     if (!this.categories$) {
-      this.categories$ = this.http
-        .get<Category[]>(this.categoriesUrl)
-        .pipe(shareReplay(1));
+      this.categories$ = this.http.get<Category[]>(this.categoriesUrl).pipe(shareReplay(1));
     }
     return this.categories$;
   }
 
   getMenuItems(): Observable<MenuItem[]> {
     if (!this.menuItems$) {
-      this.menuItems$ = this.http
-        .get<MenuItem[]>(this.itemsUrl)
-        .pipe(shareReplay(1));
+      this.menuItems$ = this.http.get<MenuItem[]>(this.itemsUrl).pipe(shareReplay(1));
     }
     return this.menuItems$;
   }
@@ -40,9 +36,7 @@ export class MenuService {
   }
 
   getMenuItemById(itemId: number): Observable<MenuItem | undefined> {
-    return this.getMenuItems().pipe(
-      map((items) => items.find((item) => item.id === itemId))
-    );
+    return this.getMenuItems().pipe(map((items) => items.find((item) => item.id === itemId)));
   }
 
   searchMenuItems(query: string): Observable<MenuItem[]> {
@@ -54,8 +48,7 @@ export class MenuService {
       map((items) =>
         items.filter(
           (item) =>
-            item.name.toLowerCase().includes(q) ||
-            item.description.toLowerCase().includes(q)
+            item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q)
         )
       )
     );

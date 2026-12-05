@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy } from
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { CartItem } from '../../../core/models/cart-item.model';
 import { CartService } from '../../../core/services/cart.service';
 import { ThemeService } from '../../../core/services/theme.service';
-import { CartItem } from '../../../core/models/cart-item.model';
 
 @Component({
   selector: 'app-navbar',
@@ -25,12 +25,10 @@ export class NavbarComponent implements OnDestroy {
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {
-    this.cartService.cartItems$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((items: CartItem[]) => {
-        this.cartCount = items.reduce((sum: number, i: CartItem) => sum + i.quantity, 0);
-        this.cdr.markForCheck();
-      });
+    this.cartService.cartItems$.pipe(takeUntil(this.destroy$)).subscribe((items: CartItem[]) => {
+      this.cartCount = items.reduce((sum: number, i: CartItem) => sum + i.quantity, 0);
+      this.cdr.markForCheck();
+    });
   }
 
   ngOnDestroy(): void {

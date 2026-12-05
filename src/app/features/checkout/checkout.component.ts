@@ -1,12 +1,12 @@
 import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { MessageService } from 'primeng/api';
+import { CartItem } from '../../core/models/cart-item.model';
 import { CartService } from '../../core/services/cart.service';
 import { OrderService } from '../../core/services/order.service';
-import { CartItem } from '../../core/models/cart-item.model';
 
 @Component({
   selector: 'app-checkout',
@@ -30,18 +30,17 @@ export class CheckoutComponent implements OnDestroy {
     private router: Router,
     private messageService: MessageService
   ) {
-    this.cartService.cartItems$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((items: CartItem[]) => {
-        this.items = items;
-        this.subtotal = this.cartService.getSubtotal();
-        this.deliveryFee = 0;
-        this.total = this.subtotal + this.deliveryFee;
-      });
+    this.cartService.cartItems$.pipe(takeUntil(this.destroy$)).subscribe((items: CartItem[]) => {
+      this.items = items;
+      this.subtotal = this.cartService.getSubtotal();
+      const method = this.checkoutForm.get('deliveryMethod')?.value;
+      this.deliveryFee = method === 'Pickup' || this.subtotal >= 25 ? 0 : 3.99;
+      this.total = this.subtotal + this.deliveryFee;
+    });
 
     this.checkoutForm = this.fb.group({
       name: ['', Validators.required],
-      phone: ['', Validators.required],
+      phone: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{7,15}$/)]],
       email: ['', [Validators.required, Validators.email]],
       address: ['', Validators.required],
       deliveryMethod: ['Delivery', Validators.required],
@@ -59,6 +58,10 @@ export class CheckoutComponent implements OnDestroy {
           addressCtrl.clearValidators();
         }
         addressCtrl.updateValueAndValidity();
+
+        // Recalculate delivery fee based on method
+        this.deliveryFee = method === 'Pickup' || this.subtotal >= 25 ? 0 : 3.99;
+        this.total = this.subtotal + this.deliveryFee;
       });
   }
 
@@ -73,6 +76,41 @@ export class CheckoutComponent implements OnDestroy {
 
   setDeliveryMethod(method: 'Delivery' | 'Pickup'): void {
     this.checkoutForm.patchValue({ deliveryMethod: method });
+  }
+
+  onPhoneKeyDown(event: KeyboardEvent): void {
+    const allowedKeys = [
+      'Backspace',
+      'Delete',
+      'Tab',
+      'Escape',
+      'Enter',
+      'ArrowLeft',
+      'ArrowRight',
+      'Home',
+      'End',
+    ];
+    if (allowedKeys.includes(event.key) || event.ctrlKey || event.metaKey) {
+      return;
+    }
+    const input = event.target as HTMLInputElement;
+    if (event.key === '+' && input.selectionStart === 0 && !input.value.includes('+')) {
+      return;
+    }
+    if (!/^[0-9]$/.test(event.key)) {
+      event.preventDefault();
+    }
+  }
+
+  onPhoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const hasLeadingPlus = input.value.startsWith('+');
+    const digits = input.value.replace(/\D/g, '');
+    const cleaned = (hasLeadingPlus ? '+' : '') + digits;
+    if (cleaned !== input.value) {
+      input.value = cleaned;
+    }
+    this.checkoutForm.get('phone')?.setValue(cleaned, { emitEvent: false });
   }
 
   onSubmit(): void {

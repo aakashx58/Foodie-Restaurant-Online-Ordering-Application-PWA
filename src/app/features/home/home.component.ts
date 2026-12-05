@@ -21,19 +21,22 @@ export class HomeComponent implements OnDestroy {
       name: 'Maya Lin',
       role: 'Verified Order • Delivery',
       rating: 5,
-      quote: 'Arrived piping hot in 22 minutes. The truffle burger and crispy fries tasted straight out of the kitchen!',
+      quote:
+        'Arrived piping hot in 22 minutes. The truffle burger and crispy fries tasted straight out of the kitchen!',
     },
     {
       name: 'Daniel Carter',
       role: 'Verified Order • Express Pickup',
       rating: 5,
-      quote: 'Ordering on my phone took 30 seconds and my pickup bag was waiting on the counter when I walked in.',
+      quote:
+        'Ordering on my phone took 30 seconds and my pickup bag was waiting on the counter when I walked in.',
     },
     {
       name: 'Sofia Patel',
       role: 'Verified Order • Delivery',
       rating: 5,
-      quote: 'Super clean menu, easy to customize quantities, and the wood-fired margherita pizza is unbeatable.',
+      quote:
+        'Super clean menu, easy to customize quantities, and the wood-fired margherita pizza is unbeatable.',
     },
   ];
 
@@ -56,7 +59,10 @@ export class HomeComponent implements OnDestroy {
     },
   ];
 
-  constructor(private menuService: MenuService, private router: Router) {
+  constructor(
+    private menuService: MenuService,
+    private router: Router
+  ) {
     this.menuService
       .getCategories()
       .pipe(takeUntil(this.destroy$))
