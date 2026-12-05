@@ -35,10 +35,13 @@ A modern, mobile-first **Restaurant Online Ordering Progressive Web Application 
    - Persistent cart state synced to `localStorage`
    - Quantity `+` / `-` controls, item removal, live line totals, and sticky Order Summary
 4. **Checkout & Order Confirmation (`/checkout` & `/confirmation`)**
+   - **CheckoutGuard** — blocks `/checkout` when cart is empty, redirects to `/menu`
    - Delivery vs. Pickup selector with dynamic address validation and pickup location details
    - Reactive customer form validation + PrimeNG `Toast` feedback
    - Order confirmation receipt with generated Order ID, fulfillment details, and itemized summary
-5. **Dark Mode & Mobile-First UX**
+5. **404 Page (`**`)**
+   - Custom `PageNotFound` component for unknown routes
+6. **Dark Mode & Mobile-First UX**
    - Zero-FOUC inline theme initialization in `src/index.html`
    - OS `prefers-color-scheme` sync + persistent user toggle in the navbar (`ThemeService`)
    - Fixed mobile bottom navigation bar (`Home`, `Menu`, `Cart` with live badge) and tablet-optimized side-by-side layouts
@@ -51,14 +54,16 @@ A modern, mobile-first **Restaurant Online Ordering Progressive Web Application 
 src/
 ├── app/
 │   ├── core/
+│   │   ├── guards/          # Route guards (CheckoutGuard)
 │   │   ├── models/          # TypeScript interfaces (Category, MenuItem, CartItem, Order)
 │   │   └── services/        # MenuService, CartService, OrderService, ThemeService
 │   ├── features/
-│   │   ├── home/            # Landing page, categories, social proof, FAQ, CTA
-│   │   ├── menu/            # Menu browsing, search, filters, item-details
 │   │   ├── cart/            # Shopping cart & order summary
 │   │   ├── checkout/        # Delivery/Pickup toggle, reactive form, order placement
-│   │   └── confirmation/    # Order confirmation & receipt
+│   │   ├── confirmation/    # Order confirmation & receipt
+│   │   ├── home/            # Landing page, categories, social proof, FAQ, CTA
+│   │   ├── menu/            # Menu browsing, search, filters, item-details
+│   │   └── not-found/       # 404 PageNotFound component
 │   └── shared/
 │       └── components/      # Navbar (top + mobile bottom nav), ProductCard
 ├── assets/
@@ -94,6 +99,8 @@ npm install
 | `npm run build` / `npm run build:prod` | Build production bundle + Service Worker (`dist/restaurant-ordering`) |
 | `npm run build:dev` | Build development bundle |
 | `npm test` | Run unit tests via Karma/Jasmine |
+| `npm run format` | Format all source files with Prettier |
+| `npm run format:check` | Check Prettier formatting (CI-friendly) |
 
 ---
 
