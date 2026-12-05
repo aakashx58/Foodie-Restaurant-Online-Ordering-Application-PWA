@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { MessageService } from 'primeng/api';
 import { CartService } from '../../core/services/cart.service';
 import { OrderService } from '../../core/services/order.service';
-import { Router } from '@angular/router';
 import { CartItem } from '../../core/models/cart-item.model';
-import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-checkout',
@@ -13,12 +15,13 @@ import { MessageService } from 'primeng/api';
   standalone: false,
   providers: [MessageService],
 })
-export class CheckoutComponent {
+export class CheckoutComponent implements OnDestroy {
   checkoutForm: FormGroup;
   items: CartItem[] = [];
   subtotal = 0;
   deliveryFee = 0;
   total = 0;
+  private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
@@ -27,12 +30,14 @@ export class CheckoutComponent {
     private router: Router,
     private messageService: MessageService
   ) {
-    this.cartService.cartItems$.subscribe((items: CartItem[]) => {
-      this.items = items;
-      this.subtotal = this.cartService.getSubtotal();
-      this.deliveryFee = 0;
-      this.total = this.subtotal + this.deliveryFee;
-    });
+    this.cartService.cartItems$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((items: CartItem[]) => {
+        this.items = items;
+        this.subtotal = this.cartService.getSubtotal();
+        this.deliveryFee = 0;
+        this.total = this.subtotal + this.deliveryFee;
+      });
 
     this.checkoutForm = this.fb.group({
       name: ['', Validators.required],
@@ -42,16 +47,28 @@ export class CheckoutComponent {
       deliveryMethod: ['Delivery', Validators.required],
     });
 
-    this.checkoutForm.get('deliveryMethod')?.valueChanges.subscribe((method: string) => {
-      const addressCtrl = this.checkoutForm.get('address');
-      if (!addressCtrl) return;
-      if (method === 'Delivery') {
-        addressCtrl.setValidators([Validators.required]);
-      } else {
-        addressCtrl.clearValidators();
-      }
-      addressCtrl.updateValueAndValidity();
-    });
+    this.checkoutForm
+      .get('deliveryMethod')
+      ?.valueChanges.pipe(takeUntil(this.destroy$))
+      .subscribe((method: string) => {
+        const addressCtrl = this.checkoutForm.get('address');
+        if (!addressCtrl) return;
+        if (method === 'Delivery') {
+          addressCtrl.setValidators([Validators.required]);
+        } else {
+          addressCtrl.clearValidators();
+        }
+        addressCtrl.updateValueAndValidity();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  trackByCartItemId(_: number, item: CartItem): number {
+    return item.itemId;
   }
 
   setDeliveryMethod(method: 'Delivery' | 'Pickup'): void {

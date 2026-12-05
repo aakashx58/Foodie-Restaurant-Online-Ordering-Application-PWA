@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { Category } from '../../core/models/category.model';
 import { MenuService } from '../../core/services/menu.service';
 
@@ -9,9 +11,10 @@ import { MenuService } from '../../core/services/menu.service';
   styleUrls: ['./home.component.scss'],
   standalone: false,
 })
-export class HomeComponent {
+export class HomeComponent implements OnDestroy {
   categories: Category[] = [];
   openFaqIndices = new Set<number>();
+  private destroy$ = new Subject<void>();
 
   reviews = [
     {
@@ -54,9 +57,21 @@ export class HomeComponent {
   ];
 
   constructor(private menuService: MenuService, private router: Router) {
-    this.menuService.getCategories().subscribe((cats) => {
-      this.categories = cats;
-    });
+    this.menuService
+      .getCategories()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((cats) => {
+        this.categories = cats;
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  trackByCategoryId(_: number, category: Category): number {
+    return category.id;
   }
 
   goToCategory(categoryId: number): void {

@@ -1,12 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { MenuService } from '../../core/services/menu.service';
 import { CartService } from '../../core/services/cart.service';
 import { Category } from '../../core/models/category.model';
 import { MenuItem } from '../../core/models/menu-item.model';
-import { CartItem } from '../../core/models/cart-item.model';
-import { Subject, Subscription } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-menu',
@@ -20,51 +19,50 @@ export class MenuComponent implements OnInit, OnDestroy {
   filteredItems: MenuItem[] = [];
   selectedCategoryId: number | null = null;
   searchQuery = '';
-
-  private searchSubject = new Subject<string>();
-  private searchSubscription!: Subscription;
   private destroy$ = new Subject<void>();
 
   constructor(
     public menuService: MenuService,
     public cartService: CartService,
-    private route: ActivatedRoute,
-    private router: Router
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
-    // Debounced search: wait 300ms after user stops typing, ignore duplicate queries
-    this.searchSubscription = this.searchSubject
-      .pipe(
-        debounceTime(300),
-        distinctUntilChanged()
-      )
-      .subscribe((query) => {
-        this.searchQuery = query;
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((params) => {
+        const catId = params['category'] ? Number(params['category']) : null;
+        this.selectedCategoryId = catId;
         this.applyFilters();
       });
 
-    // Check for category query param (e.g., from home page category cards)
-    this.route.queryParams.subscribe((params) => {
-      const catId = params['category'] ? Number(params['category']) : null;
-      if (catId !== null) {
-        this.selectedCategoryId = catId;
-      }
-    });
+    this.menuService
+      .getCategories()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((cats: Category[]) => {
+        this.categories = cats;
+      });
 
-    this.menuService.getCategories().subscribe((cats: Category[]) => {
-      this.categories = cats;
-    });
-    this.menuService.getMenuItems().subscribe((items: MenuItem[]) => {
-      this.menuItems = items;
-      this.applyFilters();
-    });
+    this.menuService
+      .getMenuItems()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((items: MenuItem[]) => {
+        this.menuItems = items;
+        this.applyFilters();
+      });
   }
 
   ngOnDestroy(): void {
-    this.searchSubscription?.unsubscribe();
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  trackByCategoryId(_: number, category: Category): number {
+    return category.id;
+  }
+
+  trackByItemId(_: number, item: MenuItem): number {
+    return item.id;
   }
 
   onCategorySelected(categoryId: number | null): void {
@@ -73,7 +71,8 @@ export class MenuComponent implements OnInit, OnDestroy {
   }
 
   onSearch(query: string): void {
-    this.searchSubject.next(query);
+    this.searchQuery = query;
+    this.applyFilters();
   }
 
   private applyFilters(): void {

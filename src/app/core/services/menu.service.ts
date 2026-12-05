@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, shareReplay } from 'rxjs/operators';
 import { Category } from '../models/category.model';
 import { MenuItem } from '../models/menu-item.model';
 
@@ -10,14 +10,27 @@ export class MenuService {
   private readonly categoriesUrl = 'assets/data/categories.json';
   private readonly itemsUrl = 'assets/data/menu-items.json';
 
+  private categories$?: Observable<Category[]>;
+  private menuItems$?: Observable<MenuItem[]>;
+
   constructor(private http: HttpClient) {}
 
   getCategories(): Observable<Category[]> {
-    return this.http.get<Category[]>(this.categoriesUrl);
+    if (!this.categories$) {
+      this.categories$ = this.http
+        .get<Category[]>(this.categoriesUrl)
+        .pipe(shareReplay(1));
+    }
+    return this.categories$;
   }
 
   getMenuItems(): Observable<MenuItem[]> {
-    return this.http.get<MenuItem[]>(this.itemsUrl);
+    if (!this.menuItems$) {
+      this.menuItems$ = this.http
+        .get<MenuItem[]>(this.itemsUrl)
+        .pipe(shareReplay(1));
+    }
+    return this.menuItems$;
   }
 
   getMenuItemsByCategory(categoryId: number): Observable<MenuItem[]> {

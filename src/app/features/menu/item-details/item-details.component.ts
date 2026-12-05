@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { MenuService } from '../../../core/services/menu.service';
 import { CartService } from '../../../core/services/cart.service';
 import { MenuItem } from '../../../core/models/menu-item.model';
-import { CartItem } from '../../../core/models/cart-item.model';
 
 @Component({
   selector: 'app-item-details',
@@ -11,9 +12,10 @@ import { CartItem } from '../../../core/models/cart-item.model';
   styleUrls: ['./item-details.component.scss'],
   standalone: false,
 })
-export class ItemDetailsComponent implements OnInit {
+export class ItemDetailsComponent implements OnInit, OnDestroy {
   item?: MenuItem;
   quantity = 1;
+  private destroy$ = new Subject<void>();
 
   constructor(
     private route: ActivatedRoute,
@@ -24,10 +26,18 @@ export class ItemDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.menuService.getMenuItemById(id).subscribe((item: MenuItem | undefined) => {
-      this.item = item;
-      this.quantity = this.cartService.getQuantity(id) || 1;
-    });
+    this.menuService
+      .getMenuItemById(id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((item: MenuItem | undefined) => {
+        this.item = item;
+        this.quantity = this.cartService.getQuantity(id) || 1;
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   goBack(): void {
