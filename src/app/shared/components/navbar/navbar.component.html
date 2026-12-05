@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-colors">
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border-b border-gray-100 dark:border-neutral-800 transition-colors">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
     <!-- Brand Logo -->
     <a routerLink="/" class="flex items-center gap-2.5 no-underline group">
@@ -19,14 +19,14 @@
         routerLink="/"
         routerLinkActive="bg-brand-50 dark:bg-brand-600/20 text-brand-600"
         [routerLinkActiveOptions]="{ exact: true }"
-        class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 no-underline transition-colors"
+        class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 dark:text-neutral-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-neutral-800 no-underline transition-colors"
       >
         Home
       </a>
       <a
         routerLink="/menu"
         routerLinkActive="bg-brand-50 dark:bg-brand-600/20 text-brand-600"
-        class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800 no-underline transition-colors"
+        class="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 dark:text-neutral-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-neutral-800 no-underline transition-colors"
       >
         Menu
       </a>
@@ -39,14 +39,14 @@
         type="button"
         (click)="toggleTheme()"
         [attr.aria-label]="(isDark$ | async) ? 'Switch to light mode' : 'Switch to dark mode'"
-        class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-amber-400 border-0 cursor-pointer flex items-center justify-center transition-colors"
+        class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 text-gray-700 dark:text-amber-400 border-0 cursor-pointer flex items-center justify-center transition-colors"
       >
         <i [class]="(isDark$ | async) ? 'pi pi-sun text-base' : 'pi pi-moon text-base'"></i>
       </button>
 
       <a
         routerLink="/menu"
-        class="hidden sm:inline-flex md:hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 no-underline transition-colors"
+        class="hidden sm:inline-flex md:hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-gray-700 dark:text-neutral-200 bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 no-underline transition-colors"
       >
         <i class="pi pi-th-large text-xs"></i>
         <span>Menu</span>
@@ -62,7 +62,7 @@
         <span class="hidden sm:inline">Cart</span>
         <span
           *ngIf="cartCount > 0"
-          class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-600 dark:bg-gray-900 text-white text-[11px] font-bold ring-2 ring-white dark:ring-gray-900"
+          class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-600 dark:bg-neutral-900 text-white text-[11px] font-bold ring-2 ring-white dark:ring-neutral-900"
         >
           {{ cartCount }}
         </span>
@@ -74,14 +74,14 @@
 <!-- Mobile-First Fixed Bottom Navigation -->
 <nav
   aria-label="Mobile navigation"
-  class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] transition-colors"
+  class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border-t border-gray-200 dark:border-neutral-800 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] transition-colors"
 >
   <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
     <a
       routerLink="/"
       routerLinkActive="text-brand-600 bg-brand-50 dark:bg-brand-600/20"
       [routerLinkActiveOptions]="{ exact: true }"
-      class="flex flex-col items-center justify-center py-2 rounded-xl text-gray-500 dark:text-gray-400 no-underline transition-colors min-h-[48px]"
+      class="flex flex-col items-center justify-center py-2 rounded-xl text-gray-500 dark:text-neutral-400 no-underline transition-colors min-h-[48px]"
     >
       <i class="pi pi-home text-lg mb-0.5"></i>
       <span class="text-[11px] font-semibold">Home</span>
@@ -90,7 +90,7 @@
     <a
       routerLink="/menu"
       routerLinkActive="text-brand-600 bg-brand-50 dark:bg-brand-600/20"
-      class="flex flex-col items-center justify-center py-2 rounded-xl text-gray-500 dark:text-gray-400 no-underline transition-colors min-h-[48px]"
+      class="flex flex-col items-center justify-center py-2 rounded-xl text-gray-500 dark:text-neutral-400 no-underline transition-colors min-h-[48px]"
     >
       <i class="pi pi-book text-lg mb-0.5"></i>
       <span class="text-[11px] font-semibold">Menu</span>
@@ -99,7 +99,7 @@
     <a
       routerLink="/cart"
       routerLinkActive="text-brand-600 bg-brand-50 dark:bg-brand-600/20"
-      class="relative flex flex-col items-center justify-center py-2 rounded-xl text-gray-500 dark:text-gray-400 no-underline transition-colors min-h-[48px]"
+      class="relative flex flex-col items-center justify-center py-2 rounded-xl text-gray-500 dark:text-neutral-400 no-underline transition-colors min-h-[48px]"
     >
       <div class="relative">
         <i class="pi pi-shopping-bag text-lg mb-0.5"></i>

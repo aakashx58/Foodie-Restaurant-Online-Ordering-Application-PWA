@@ -16,24 +16,24 @@
 
 html.dark {
   color-scheme: dark;
-  --app-bg: #030712;
-  --app-text: #f3f4f6;
+  --app-bg: #121212;
+  --app-text: #f5f5f5;
 
-  /* PrimeNG Dark Surface & Text Token Overrides */
-  --surface-a: #111827;
-  --surface-b: #030712;
-  --surface-c: #1f2937;
-  --surface-d: #374151;
-  --surface-e: #111827;
-  --surface-f: #111827;
-  --surface-ground: #030712;
-  --surface-section: #111827;
-  --surface-card: #111827;
-  --surface-overlay: #111827;
-  --surface-border: #374151;
-  --surface-hover: #1f2937;
-  --text-color: #f3f4f6;
-  --text-color-secondary: #9ca3af;
+  /* PrimeNG Dark Surface & Text Token Overrides (Matte Neutral Black) */
+  --surface-a: #1c1c1c;
+  --surface-b: #121212;
+  --surface-c: #262626;
+  --surface-d: #333333;
+  --surface-e: #1c1c1c;
+  --surface-f: #1c1c1c;
+  --surface-ground: #121212;
+  --surface-section: #1c1c1c;
+  --surface-card: #1c1c1c;
+  --surface-overlay: #1c1c1c;
+  --surface-border: #2e2e2e;
+  --surface-hover: #262626;
+  --text-color: #f5f5f5;
+  --text-color-secondary: #a3a3a3;
   --focus-ring: 0 0 0 0.2rem rgba(249, 115, 22, 0.35);
 }
 

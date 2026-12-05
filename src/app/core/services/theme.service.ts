@@ -10,7 +10,7 @@ export type ThemeMode = 'light' | 'dark';
 export class ThemeService implements OnDestroy {
   private readonly STORAGE_KEY = 'ro_theme';
   private readonly LIGHT_META_COLOR = '#e64a19';
-  private readonly DARK_META_COLOR = '#030712';
+  private readonly DARK_META_COLOR = '#0a0a0a';
 
   private isDarkSubject = new BehaviorSubject<boolean>(false);
   readonly isDark$ = this.isDarkSubject.asObservable();

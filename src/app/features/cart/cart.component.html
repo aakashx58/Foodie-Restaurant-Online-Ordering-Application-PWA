@@ -2,7 +2,7 @@
   <div class="flex items-center justify-between mb-6">
     <div>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white m-0 tracking-tight">Shopping Cart</h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400 m-0 mt-0.5" *ngIf="items.length > 0">
+      <p class="text-sm text-gray-500 dark:text-neutral-400 m-0 mt-0.5" *ngIf="items.length > 0">
         {{ items.length }} {{ items.length === 1 ? 'item' : 'items' }} ready for checkout
       </p>
     </div>
@@ -17,37 +17,27 @@
   </div>
 
   <!-- Empty Cart -->
-  <div
+  <app-empty-state
     *ngIf="items.length === 0"
-    class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-10 sm:p-14 text-center max-w-md mx-auto my-8 shadow-sm"
-  >
-    <div class="w-16 h-16 rounded-2xl bg-brand-50 dark:bg-brand-600/20 text-brand-600 flex items-center justify-center mx-auto mb-4">
-      <i class="pi pi-shopping-bag text-3xl"></i>
-    </div>
-    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white m-0 mb-2">Your cart is empty</h2>
-    <p class="text-sm text-gray-500 dark:text-gray-400 m-0 mb-6">Looks like you haven't added any dishes yet.</p>
-    <button
-      type="button"
-      routerLink="/menu"
-      class="min-h-[48px] px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm border-0 cursor-pointer inline-flex items-center gap-2 shadow-lg shadow-orange-600/20"
-    >
-      <span>Browse Menu</span>
-      <i class="pi pi-arrow-right text-xs"></i>
-    </button>
-  </div>
+    icon="pi-shopping-bag"
+    title="Your cart is empty"
+    description="Looks like you haven't added any dishes yet."
+    actionLabel="Browse Menu"
+    (actionClick)="browseMenu()"
+  ></app-empty-state>
 
   <!-- Cart Content -->
   <div *ngIf="items.length > 0" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
     <!-- Items List -->
     <div class="md:col-span-7 flex flex-col gap-3">
       <div
-        *ngFor="let item of items"
-        class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm flex items-center gap-4"
+        *ngFor="let item of items; trackBy: trackByCartItemId"
+        class="bg-white dark:bg-neutral-900 rounded-2xl border border-gray-100 dark:border-neutral-800 p-4 shadow-sm flex items-center gap-4"
       >
         <img
           [src]="item.image"
           [alt]="item.name"
-          class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-gray-100 dark:bg-gray-800 shrink-0"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-gray-100 dark:bg-neutral-800 shrink-0"
         />
 
         <div class="flex-1 min-w-0">
@@ -57,28 +47,14 @@
               ${{ getLineTotal(item).toFixed(2) }}
             </span>
           </div>
-          <div class="text-xs text-gray-500 dark:text-gray-400 mb-3">${{ item.price.toFixed(2) }} each</div>
+          <div class="text-xs text-gray-500 dark:text-neutral-400 mb-3">${{ item.price.toFixed(2) }} each</div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="inline-flex items-center gap-1 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-1">
-              <button
-                type="button"
-                (click)="decrease(item)"
-                aria-label="Decrease quantity"
-                class="w-8 h-8 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white font-bold border border-gray-200 dark:border-gray-600 cursor-pointer hover:bg-gray-100 flex items-center justify-center"
-              >
-                &minus;
-              </button>
-              <span class="min-w-[26px] text-center text-sm font-bold text-gray-900 dark:text-white">{{ item.quantity }}</span>
-              <button
-                type="button"
-                (click)="increase(item)"
-                aria-label="Increase quantity"
-                class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold border-0 cursor-pointer hover:bg-brand-700 flex items-center justify-center"
-              >
-                +
-              </button>
-            </div>
+            <app-quantity-stepper
+              [quantity]="item.quantity"
+              (increment)="increase(item)"
+              (decrement)="decrease(item)"
+            ></app-quantity-stepper>
 
             <button
               type="button"
@@ -96,21 +72,21 @@
 
     <!-- Order Summary -->
     <div class="md:col-span-5">
-      <div class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm md:sticky md:top-24">
+      <div class="bg-white dark:bg-neutral-900 rounded-3xl border border-gray-100 dark:border-neutral-800 p-6 shadow-sm md:sticky md:top-24">
         <h2 class="text-lg font-extrabold text-gray-900 dark:text-white m-0 mb-4">Order Summary</h2>
 
         <div class="flex flex-col gap-3 text-sm mb-4">
-          <div class="flex items-center justify-between text-gray-600 dark:text-gray-400">
+          <div class="flex items-center justify-between text-gray-600 dark:text-neutral-400">
             <span>Subtotal</span>
             <span class="font-semibold text-gray-900 dark:text-white">${{ subtotal.toFixed(2) }}</span>
           </div>
-          <div class="flex items-center justify-between text-gray-600 dark:text-gray-400">
+          <div class="flex items-center justify-between text-gray-600 dark:text-neutral-400">
             <span>Delivery</span>
             <span class="font-semibold text-green-600 dark:text-green-400">Free</span>
           </div>
         </div>
 
-        <div class="border-t border-gray-100 dark:border-gray-800 pt-4 mb-6 flex items-center justify-between">
+        <div class="border-t border-gray-100 dark:border-neutral-800 pt-4 mb-6 flex items-center justify-between">
           <span class="text-base font-bold text-gray-900 dark:text-white">Total</span>
           <span class="text-xl font-extrabold text-brand-600">${{ subtotal.toFixed(2) }}</span>
         </div>
