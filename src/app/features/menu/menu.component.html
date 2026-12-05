@@ -1,0 +1,85 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- Header & Search -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white m-0 tracking-tight">Our Menu</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 m-0 mt-0.5">Tap any dish to view details or add straight to your cart</p>
+    </div>
+
+    <div class="relative w-full sm:w-80">
+      <i class="pi pi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+      <input
+        type="text"
+        pInputText
+        placeholder="Search burgers, pizza, salads..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch(searchQuery)"
+        class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500"
+      />
+      <button
+        *ngIf="searchQuery"
+        type="button"
+        (click)="onSearch('')"
+        aria-label="Clear search"
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-300 border-0 cursor-pointer flex items-center justify-center text-xs"
+      >
+        <i class="pi pi-times text-[10px]"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Horizontal Scrollable Category Pills -->
+  <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
+    <button
+      type="button"
+      (click)="onCategorySelected(null)"
+      [ngClass]="selectedCategoryId === null
+        ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 shadow-sm'
+        : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'"
+      class="shrink-0 min-h-[40px] px-4 py-2 rounded-full text-sm font-semibold border-0 cursor-pointer transition-colors"
+    >
+      All Items
+    </button>
+
+    <button
+      type="button"
+      *ngFor="let category of categories"
+      (click)="onCategorySelected(category.id)"
+      [ngClass]="selectedCategoryId === category.id
+        ? 'bg-brand-600 text-white shadow-sm'
+        : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'"
+      class="shrink-0 min-h-[40px] px-4 py-2 rounded-full text-sm font-semibold border-0 cursor-pointer transition-colors"
+    >
+      {{ category.name }}
+    </button>
+  </div>
+
+  <!-- Items Grid -->
+  <div *ngIf="filteredItems.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+    <app-product-card
+      *ngFor="let item of filteredItems"
+      [item]="item"
+      [showAddToCart]="true"
+      (addToCartEvent)="addToCart($event)"
+    ></app-product-card>
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="filteredItems.length === 0"
+    class="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-10 text-center max-w-md mx-auto my-8 shadow-sm"
+  >
+    <div class="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-600/20 text-brand-600 flex items-center justify-center mx-auto mb-4">
+      <i class="pi pi-search text-2xl"></i>
+    </div>
+    <h2 class="text-lg font-bold text-gray-900 dark:text-white m-0 mb-1">No dishes found</h2>
+    <p class="text-sm text-gray-500 dark:text-gray-400 m-0 mb-5">Try another keyword or clear your category filter.</p>
+    <button
+      type="button"
+      (click)="onCategorySelected(null); onSearch('')"
+      class="min-h-[44px] px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold border-0 cursor-pointer"
+    >
+      Reset Filters
+    </button>
+  </div>
+</div>

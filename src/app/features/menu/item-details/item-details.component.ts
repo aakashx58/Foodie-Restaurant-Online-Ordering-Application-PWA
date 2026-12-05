@@ -1,0 +1,60 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MenuService } from '../../../core/services/menu.service';
+import { CartService } from '../../../core/services/cart.service';
+import { MenuItem } from '../../../core/models/menu-item.model';
+import { CartItem } from '../../../core/models/cart-item.model';
+
+@Component({
+  selector: 'app-item-details',
+  templateUrl: './item-details.component.html',
+  styleUrls: ['./item-details.component.scss'],
+  standalone: false,
+})
+export class ItemDetailsComponent implements OnInit {
+  item?: MenuItem;
+  quantity = 1;
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private menuService: MenuService,
+    public cartService: CartService
+  ) {}
+
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.menuService.getMenuItemById(id).subscribe((item: MenuItem | undefined) => {
+      this.item = item;
+      this.quantity = this.cartService.getQuantity(id) || 1;
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['/menu']);
+  }
+
+  addToCart(): void {
+    if (!this.item) return;
+    this.cartService.addItem({
+      itemId: this.item.id,
+      name: this.item.name,
+      price: this.item.price,
+      image: this.item.image,
+      quantity: this.quantity,
+    });
+    this.router.navigate(['/cart']);
+  }
+
+  increaseQty(): void {
+    this.quantity += 1;
+  }
+
+  decreaseQty(): void {
+    if (this.quantity > 1) this.quantity -= 1;
+  }
+
+  getQuantityInCart(): number {
+    return this.item ? this.cartService.getQuantity(this.item.id) : 0;
+  }
+}
