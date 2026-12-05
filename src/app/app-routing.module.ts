@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { CheckoutGuard } from './core/guards/checkout.guard';
 
 const routes: Routes = [
   { path: '', loadChildren: () => import('./features/home/home.module').then((m) => m.HomeModule) },
@@ -13,6 +14,7 @@ const routes: Routes = [
   },
   {
     path: 'checkout',
+    canActivate: [CheckoutGuard],
     loadChildren: () => import('./features/checkout/checkout.module').then((m) => m.CheckoutModule),
   },
   {
@@ -20,7 +22,11 @@ const routes: Routes = [
     loadChildren: () =>
       import('./features/confirmation/confirmation.module').then((m) => m.ConfirmationModule),
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    loadChildren: () =>
+      import('./features/not-found/not-found.module').then((m) => m.NotFoundModule),
+  },
 ];
 
 @NgModule({

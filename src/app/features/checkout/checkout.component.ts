@@ -30,14 +30,6 @@ export class CheckoutComponent implements OnDestroy {
     private router: Router,
     private messageService: MessageService
   ) {
-    this.cartService.cartItems$.pipe(takeUntil(this.destroy$)).subscribe((items: CartItem[]) => {
-      this.items = items;
-      this.subtotal = this.cartService.getSubtotal();
-      const method = this.checkoutForm.get('deliveryMethod')?.value;
-      this.deliveryFee = method === 'Pickup' || this.subtotal >= 25 ? 0 : 3.99;
-      this.total = this.subtotal + this.deliveryFee;
-    });
-
     this.checkoutForm = this.fb.group({
       name: ['', Validators.required],
       phone: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{7,15}$/)]],
@@ -46,23 +38,33 @@ export class CheckoutComponent implements OnDestroy {
       deliveryMethod: ['Delivery', Validators.required],
     });
 
+    this.cartService.cartItems$.pipe(takeUntil(this.destroy$)).subscribe((items: CartItem[]) => {
+      this.items = items;
+      this.recalculateTotals();
+    });
+
     this.checkoutForm
       .get('deliveryMethod')
       ?.valueChanges.pipe(takeUntil(this.destroy$))
       .subscribe((method: string) => {
         const addressCtrl = this.checkoutForm.get('address');
-        if (!addressCtrl) return;
-        if (method === 'Delivery') {
-          addressCtrl.setValidators([Validators.required]);
-        } else {
-          addressCtrl.clearValidators();
+        if (addressCtrl) {
+          if (method === 'Delivery') {
+            addressCtrl.setValidators([Validators.required]);
+          } else {
+            addressCtrl.clearValidators();
+          }
+          addressCtrl.updateValueAndValidity();
         }
-        addressCtrl.updateValueAndValidity();
-
-        // Recalculate delivery fee based on method
-        this.deliveryFee = method === 'Pickup' || this.subtotal >= 25 ? 0 : 3.99;
-        this.total = this.subtotal + this.deliveryFee;
+        this.recalculateTotals();
       });
+  }
+
+  private recalculateTotals(): void {
+    this.subtotal = this.cartService.getSubtotal();
+    const method = this.checkoutForm.get('deliveryMethod')?.value;
+    this.deliveryFee = method === 'Pickup' || this.subtotal >= 25 ? 0 : 3.99;
+    this.total = this.subtotal + this.deliveryFee;
   }
 
   ngOnDestroy(): void {
