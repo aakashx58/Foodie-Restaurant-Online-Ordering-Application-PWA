@@ -1,0 +1,25 @@
+@keyframes reviewsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.reviews-track {
+  display: flex;
+  width: max-content;
+  animation: reviewsMarquee 38s linear infinite;
+  will-change: transform;
+
+  &.paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track {
+    animation: none;
+  }
+}

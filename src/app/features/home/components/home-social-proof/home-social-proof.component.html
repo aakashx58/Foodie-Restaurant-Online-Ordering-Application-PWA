@@ -1,0 +1,75 @@
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Loved by Locals</span>
+      <h2
+        class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white m-0 mt-1 tracking-tight"
+      >
+        What Our Customers Say
+      </h2>
+    </div>
+    <div
+      class="inline-flex items-center gap-2 bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-full px-4 py-2 shadow-sm w-fit"
+    >
+      <span class="flex items-center gap-0.5 text-amber-500 text-xs">
+        <i class="pi pi-star-fill"></i>
+        <i class="pi pi-star-fill"></i>
+        <i class="pi pi-star-fill"></i>
+        <i class="pi pi-star-fill"></i>
+        <i class="pi pi-star-fill"></i>
+      </span>
+      <span class="text-xs font-bold text-gray-900 dark:text-white">4.9 / 5</span>
+      <span class="text-xs text-gray-500 dark:text-neutral-400">(1,240+ reviews)</span>
+    </div>
+  </div>
+
+  <div
+    class="relative overflow-hidden py-1"
+    (mouseenter)="isReviewsPaused = true"
+    (mouseleave)="isReviewsPaused = false"
+    (touchstart)="isReviewsPaused = true"
+    (touchend)="isReviewsPaused = false"
+    (touchcancel)="isReviewsPaused = false"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 z-10 bg-gradient-to-r from-neutral-50 dark:from-neutral-950 to-transparent"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 z-10 bg-gradient-to-l from-neutral-50 dark:from-neutral-950 to-transparent"
+    ></div>
+
+    <div class="reviews-track gap-4" [class.paused]="isReviewsPaused">
+      <ng-container *ngFor="let pass of [1, 2]">
+        <article
+          *ngFor="let review of reviews"
+          [attr.aria-hidden]="pass === 2 ? 'true' : null"
+          class="w-[280px] sm:w-[340px] shrink-0 bg-white dark:bg-neutral-900 rounded-2xl border border-gray-100 dark:border-neutral-800 p-5 shadow-sm flex flex-col justify-between gap-4"
+        >
+          <div>
+            <div class="flex items-center gap-1 text-amber-500 text-xs mb-3">
+              <i class="pi pi-star-fill" *ngFor="let _ of [1, 2, 3, 4, 5]"></i>
+            </div>
+            <p class="text-sm text-gray-700 dark:text-neutral-300 leading-relaxed m-0">
+              "{{ review.quote }}"
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-3 border-t border-gray-50 dark:border-neutral-800">
+            <img
+              [src]="review.avatar"
+              [alt]="review.name"
+              loading="lazy"
+              class="w-10 h-10 rounded-full object-cover ring-2 ring-gray-100 dark:ring-neutral-800 shrink-0 bg-gray-100 dark:bg-neutral-800"
+            />
+            <div>
+              <div class="text-sm font-bold text-gray-900 dark:text-white">{{ review.name }}</div>
+              <div class="text-xs text-gray-500 dark:text-neutral-400">{{ review.role }}</div>
+            </div>
+          </div>
+        </article>
+      </ng-container>
+    </div>
+  </div>
+</section>

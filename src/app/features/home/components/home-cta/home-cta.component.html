@@ -1,0 +1,43 @@
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+  <div
+    class="relative overflow-hidden rounded-3xl bg-neutral-900 bg-gradient-to-r from-neutral-900 via-neutral-900 to-brand-700 p-6 sm:p-10 text-white shadow-xl border border-neutral-800"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-brand-500/30 blur-3xl"
+    ></div>
+
+    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+          Ready in Minutes
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white m-0 mb-2 tracking-tight">
+          Hungry? Order in 60 seconds.
+        </h2>
+        <p class="text-sm sm:text-base text-gray-200 m-0">
+          Fresh delivery or 15-min express pickup.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <button
+          type="button"
+          routerLink="/menu"
+          class="min-h-[48px] px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm border-0 cursor-pointer inline-flex items-center justify-center gap-2 shadow-lg"
+        >
+          <span>Order Now</span>
+          <i class="pi pi-arrow-right text-xs"></i>
+        </button>
+        <button
+          type="button"
+          routerLink="/cart"
+          class="min-h-[48px] px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 cursor-pointer inline-flex items-center justify-center gap-2 backdrop-blur-sm"
+        >
+          <i class="pi pi-shopping-bag text-xs"></i>
+          <span>Go to Cart</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
