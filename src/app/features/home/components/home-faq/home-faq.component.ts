@@ -25,7 +25,7 @@ export class HomeFaqComponent {
     },
     {
       q: 'Do I need an account to order?',
-      a: 'No account needed—just add items and check out in seconds.',
+      a: 'No account needed: just add items and check out in seconds.',
     },
   ];
 

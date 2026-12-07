@@ -16,7 +16,7 @@
     />
     <span
       *ngIf="!item.available"
-      class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-gray-900/80 text-white text-xs font-bold backdrop-blur-sm"
+      class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-neutral-900 text-white text-xs font-bold"
     >
       Unavailable
     </span>
@@ -71,7 +71,7 @@
           *ngIf="!isInCart()"
           type="button"
           (click)="addToCart()"
-          class="min-h-[42px] px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold border-0 cursor-pointer inline-flex items-center gap-1.5 shadow-sm shadow-orange-500/20 transition-colors"
+          class="min-h-[42px] px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold border-0 cursor-pointer inline-flex items-center gap-1.5 shadow-sm shadow-orange-500/20 transition-colors"
         >
           <i class="pi pi-plus text-xs"></i>
           <span>Add</span>
@@ -82,7 +82,7 @@
         <button
           type="button"
           disabled
-          class="min-h-[42px] px-4 rounded-xl bg-gray-100 dark:bg-neutral-800 text-gray-400 text-sm font-semibold border-0 cursor-not-allowed"
+          class="min-h-[42px] px-5 rounded-full bg-gray-100 dark:bg-neutral-800 text-gray-400 text-sm font-semibold border-0 cursor-not-allowed"
         >
           Sold Out
         </button>
