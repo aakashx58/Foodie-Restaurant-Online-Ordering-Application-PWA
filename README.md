@@ -27,7 +27,7 @@ A modern, mobile-first **Restaurant Online Ordering Progressive Web Application 
 ## Live Demo & Repository
 
 - **Live Application URL:** _Add your deployed HTTPS URL here (e.g. Vercel / Netlify / Firebase Hosting)_
-- **Public GitHub Repository:** _Add your public GitHub repo URL here_
+- **Public GitHub Repository:** https://github.com/aakashx58/Foodie-Restaurant-Online-Ordering-Application-PWA
 
 ---
 
@@ -44,25 +44,26 @@ A modern, mobile-first **Restaurant Online Ordering Progressive Web Application 
 ## Features & Complete User Journey
 
 1. **Home Page (`/`)**
-   - Mobile-first hero section with live open status, quick stats, and primary CTAs
-   - Featured categories grid linking directly to filtered menu views
-   - Value propositions, customer reviews (social proof), multi-expandable FAQ accordion, and bottom CTA banner
+   - Mobile-first hero section with live open status, trust metrics, pill CTAs, and an auto-sliding 4-dish showcase carousel
+   - Featured categories grid (`HomeFeaturedCategoriesComponent`) linking directly to filtered menu views
+   - Editorial Traditional vs. With Foodie comparison, 3-step How It Works strip, auto-scrolling customer reviews with avatars (pauses on hover/touch), multi-expandable FAQ accordion, and CTA banner
 2. **Menu Page (`/menu` & `/menu/:id`)**
-   - Real-time search bar with clear button and empty-state reset
+   - Real-time search bar with clear button and reusable `EmptyStateComponent` reset
    - Horizontal scrollable category filter pills (`All Items`, `Burgers`, `Pizza`, `Pasta`, `Salads`, `Drinks`, `Desserts`)
-   - Responsive product cards with inline quantity steppers and click-through to dish details (`/menu/:id`)
+   - Responsive product cards with inline `QuantityStepperComponent` and click-through to dish details (`/menu/:id`)
+   - Cached `MenuService` JSON requests (`shareReplay(1)`)
 3. **Shopping Cart (`/cart`)**
    - Persistent cart state synced to `localStorage`
-   - Quantity `+` / `-` controls, item removal, live line totals, and sticky Order Summary
+   - Quantity `+` / `-` controls, item removal, live line totals, `$25+` free delivery calculation (`$3.99` under `$25`), and sticky Order Summary
 4. **Checkout & Order Confirmation (`/checkout` & `/confirmation`)**
-   - **CheckoutGuard** — blocks `/checkout` when cart is empty, redirects to `/menu`
-   - Delivery vs. Pickup selector with dynamic address validation and pickup location details
+   - **CheckoutGuard:** blocks `/checkout` when cart is empty and redirects to `/menu`
+   - Delivery vs. Pickup selector with dynamic address validation, pickup location details, and numbers-only phone validation
    - Reactive customer form validation + PrimeNG `Toast` feedback
    - Order confirmation receipt with generated Order ID, fulfillment details, and itemized summary
 5. **404 Page (`**`)**
-   - Custom `PageNotFound` component for unknown routes
-6. **Dark Mode & Mobile-First UX**
-   - Zero-FOUC inline theme initialization in `src/index.html`
+   - Lazy-loaded `NotFoundModule` (`NotFoundComponent`) for unknown routes
+6. **Matte Dark Mode & Mobile-First UX**
+   - Zero-FOUC inline theme initialization in `src/index.html` with matte neutral black surfaces (`#121212` / `#1c1c1c`) and themed custom scrollbars
    - OS `prefers-color-scheme` sync + persistent user toggle in the navbar (`ThemeService`)
    - Fixed mobile bottom navigation bar (`Home`, `Menu`, `Cart` with live badge) and tablet-optimized side-by-side layouts
 
@@ -76,7 +77,9 @@ src/
 │   ├── core/
 │   │   ├── guards/          # Route guards (CheckoutGuard)
 │   │   ├── models/          # TypeScript interfaces (Category, MenuItem, CartItem, Order)
-│   │   └── services/        # MenuService, CartService, OrderService, ThemeService
+│   │   └── services/
+│   │       ├── menu.service.ts  # Loads categories and menu items from assets/data
+│   │       └── ...              # CartService, OrderService, ThemeService
 │   ├── features/
 │   │   ├── cart/            # Shopping cart & order summary
 │   │   ├── checkout/        # Delivery/Pickup toggle, reactive form, order placement
@@ -87,7 +90,9 @@ src/
 │   └── shared/
 │       └── components/      # Navbar (top + mobile bottom nav), ProductCard
 ├── assets/
-│   ├── data/                # Mock categories.json & menu-items.json
+│   ├── data/
+│   │   ├── categories.json  # Category data used on the Home and Menu pages
+│   │   └── menu-items.json  # Menu item data used by the Menu page
 │   ├── icons/               # PWA icons (72x72 to 512x512)
 │   └── images/              # Brand logo
 ├── environments/            # environment.ts & environment.prod.ts
@@ -105,7 +110,7 @@ src/
 
 ### Installation
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/aakashx58/Foodie-Restaurant-Online-Ordering-Application-PWA.git
 cd restaurant-ordering
 npm install
 ```
