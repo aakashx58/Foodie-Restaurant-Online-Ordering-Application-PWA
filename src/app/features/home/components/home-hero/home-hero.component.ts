@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import { interval, Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 
@@ -21,14 +27,16 @@ interface HeroSlide {
 export class HomeHeroComponent implements OnInit, OnDestroy {
   slides: HeroSlide[] = [
     {
-      image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&h=750&fit=crop&q=80',
+      image:
+        'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&h=750&fit=crop&q=80',
       alt: 'Freshly plated gourmet dishes from Foodie Kitchen',
       tag: 'Popular Today',
       title: 'Signature Combos',
       price: 'From $8.99',
     },
     {
-      image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&h=750&fit=crop&q=80',
+      image:
+        'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&h=750&fit=crop&q=80',
       alt: 'Handcrafted cheeseburger with melted cheddar',
       tag: 'Best Seller',
       title: 'Gourmet Burgers',
@@ -36,7 +44,8 @@ export class HomeHeroComponent implements OnInit, OnDestroy {
       categoryId: 1,
     },
     {
-      image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&h=750&fit=crop&q=80',
+      image:
+        'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&h=750&fit=crop&q=80',
       alt: 'Wood-fired margherita pizza with fresh basil',
       tag: 'Wood-Fired',
       title: 'Artisan Pizzas',

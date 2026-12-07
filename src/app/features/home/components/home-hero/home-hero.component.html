@@ -138,7 +138,9 @@
 
         <a
           routerLink="/menu"
-          [queryParams]="slides[currentSlide].categoryId ? { category: slides[currentSlide].categoryId } : null"
+          [queryParams]="
+            slides[currentSlide].categoryId ? { category: slides[currentSlide].categoryId } : null
+          "
           class="absolute bottom-3.5 inset-x-3.5 bg-white dark:bg-neutral-900 border border-gray-200/80 dark:border-neutral-700 rounded-xl px-4 py-3 flex items-center justify-between no-underline shadow-md hover:-translate-y-0.5 transition-transform"
         >
           <div>
