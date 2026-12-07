@@ -2,9 +2,23 @@
 
 A modern, mobile-first **Restaurant Online Ordering Progressive Web Application (PWA)** built with **Angular 15**, **PrimeNG 15**, and **Tailwind CSS v3**. Designed to feel like a native food-ordering mobile app across mobile, tablet, and desktop viewports—operating 100% client-side with mock JSON data and `localStorage` persistence.
 
-<img width="701" height="860" alt="Screenshot 2026-12-06 002623" src="https://github.com/user-attachments/assets/5987d77f-a854-4aae-aa97-1c3087006c22" />
-<img width="446" height="866" alt="Screenshot 2026-12-06 002013" src="https://github.com/user-attachments/assets/1912115f-7532-4e69-a2f1-ab0988a4cfe6" />
-<img width="1461" height="840" alt="Screenshot 2026-12-06 002150" src="https://github.com/user-attachments/assets/56d3e6d1-bda2-4b53-b8b1-e634d2e595eb" />
+## Screenshots
+
+### Mobile
+
+<p align="center">
+ <img height="420" alt="Restaurant ordering app on mobile" src="https://github.com/user-attachments/assets/1912115f-7532-4e69-a2f1-ab0988a4cfe6" />
+ &nbsp;&nbsp;
+  <img height="420" alt="Restaurant ordering app on mobile" src="https://github.com/user-attachments/assets/5987d77f-a854-4aae-aa97-1c3087006c22" />
+</p>
+
+### Desktop
+
+<p align="center">
+  <img width="900" alt="Restaurant ordering app on desktop" src="https://github.com/user-attachments/assets/56d3e6d1-bda2-4b53-b8b1-e634d2e595eb" />
+</p>
+
+
 
 
 
