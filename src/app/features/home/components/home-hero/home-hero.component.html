@@ -91,13 +91,25 @@
 
     <div class="flex-1 flex justify-center md:justify-end">
       <div
+        (mouseenter)="isPaused = true"
+        (mouseleave)="isPaused = false"
+        (touchstart)="isPaused = true"
+        (touchend)="isPaused = false"
+        (touchcancel)="isPaused = false"
         class="relative w-full max-w-md h-64 sm:h-72 md:h-80 lg:h-96 rounded-2xl overflow-hidden border border-gray-200 dark:border-neutral-800 shadow-lg"
       >
-        <img
-          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&h=750&fit=crop&q=80"
-          alt="Freshly plated gourmet dishes from Foodie Kitchen"
-          class="w-full h-full object-cover block"
-        />
+        <!-- Sliding Image Track -->
+        <div
+          class="flex h-full transition-transform duration-500 ease-out"
+          [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
+        >
+          <img
+            *ngFor="let slide of slides; trackBy: trackByIndex"
+            [src]="slide.image"
+            [alt]="slide.alt"
+            class="w-full h-full object-cover shrink-0 block"
+          />
+        </div>
 
         <div
           class="absolute top-3.5 left-3.5 bg-white dark:bg-neutral-900 border border-gray-200/80 dark:border-neutral-700 px-3 py-1.5 rounded-lg shadow-sm"
@@ -110,22 +122,39 @@
           </div>
         </div>
 
+        <!-- Slide Indicator Dots -->
+        <div
+          class="absolute top-4 right-3.5 flex items-center gap-1.5 bg-neutral-900/70 px-2.5 py-1.5 rounded-full"
+        >
+          <button
+            *ngFor="let slide of slides; let i = index; trackBy: trackByIndex"
+            type="button"
+            (click)="goToSlide(i)"
+            [attr.aria-label]="'Show slide ' + (i + 1)"
+            [ngClass]="currentSlide === i ? 'w-5 bg-brand-500' : 'w-1.5 bg-white/60 hover:bg-white'"
+            class="h-1.5 rounded-full border-0 p-0 cursor-pointer transition-all duration-300"
+          ></button>
+        </div>
+
         <a
           routerLink="/menu"
+          [queryParams]="slides[currentSlide].categoryId ? { category: slides[currentSlide].categoryId } : null"
           class="absolute bottom-3.5 inset-x-3.5 bg-white dark:bg-neutral-900 border border-gray-200/80 dark:border-neutral-700 rounded-xl px-4 py-3 flex items-center justify-between no-underline shadow-md hover:-translate-y-0.5 transition-transform"
         >
           <div>
             <div
               class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-neutral-400"
             >
-              Popular Today
+              {{ slides[currentSlide].tag }}
             </div>
-            <div class="text-sm font-bold text-gray-900 dark:text-white">Signature Combos</div>
+            <div class="text-sm font-bold text-gray-900 dark:text-white">
+              {{ slides[currentSlide].title }}
+            </div>
           </div>
           <span
             class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-neutral-800 text-brand-600 font-extrabold text-xs"
           >
-            From $8.99
+            {{ slides[currentSlide].price }}
           </span>
         </a>
       </div>
